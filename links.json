@@ -2,16 +2,16 @@
   "updated_at": "2026-12-18",
   "version": "1.0",
   "VN": {
-    "1": "",
-    "2": "",
-    "3": "",
-    "4": "",
-    "5": "",
-    "6": "",
-    "7": "",
-    "8": "",
-    "9": "",
-    "10": ""
+    "1": "https://github.com/rewiu6567-arch/arc-web/releases/download/V2/Arc.01-2.749.1427.apk",
+    "2": "https://github.com/rewiu6567-arch/arc-web/releases/download/V2/Arc.02-2.749.1427.apk",
+    "3": "https://github.com/rewiu6567-arch/arc-web/releases/download/V2/Arc.03-2.749.1427.apk",
+    "4": "https://github.com/rewiu6567-arch/arc-web/releases/download/V2/Arc.04-2.749.1427.apk",
+    "5": "https://github.com/rewiu6567-arch/arc-web/releases/download/V2/Arc.05-2.749.1427.apk",
+    "6": "https://github.com/rewiu6567-arch/arc-web/releases/download/V2/Arc.06-2.749.1427.apk",
+    "7": "https://github.com/rewiu6567-arch/arc-web/releases/download/V2/Arc.07-2.749.1427.apk",
+    "8": "https://github.com/rewiu6567-arch/arc-web/releases/download/V2/Arc.08-2.749.1427.apk",
+    "9": "https://github.com/rewiu6567-arch/arc-web/releases/download/V2/Arc.09-2.749.1427.apk",
+    "10": "https://github.com/rewiu6567-arch/arc-web/releases/download/V2/Arc.10-2.749.1427.apk"
   },
   "QT": {
     "1": "https://github.com/rewiu6567-arch/arc-web/releases/download/V1/Arc.01-2.749.1427.apk",
