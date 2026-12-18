@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-19",
   "version": "1.0",
   "VN": {
     "1": "https://github.com/rewiu6567-arch/arc-web/releases/download/V2/Arc.01-2.749.1427.apk",
@@ -105,9 +105,7 @@
       "created_at": "2026-12-18",
       "expires_at": "",
       "max_devices": 200,
-      "devices": [
-        "81a9c9d085bbe178"
-      ],
+      "devices": [],
       "active": true
     }
   ]
