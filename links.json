@@ -36,5 +36,32 @@
     "8": "",
     "9": "",
     "10": ""
+  },
+  "delta": {
+    "QT": [
+      {
+        "name": "Delta QT 01",
+        "url": "",
+        "note": ""
+      }
+    ],
+    "VNG": [
+      {
+        "name": "Delta VNG 01",
+        "url": "",
+        "note": ""
+      }
+    ]
+  },
+  "keys": {
+    "free": [],
+    "pre": [
+      {
+        "name": "Get Key Pre 2",
+        "url": "",
+        "note": "",
+        "active": true
+      }
+    ]
   }
 }
