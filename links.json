@@ -63,5 +63,17 @@
         "active": true
       }
     ]
-  }
+  },
+  "generated_keys": [
+    {
+      "code": "BAO-PRE-ZFNP-GFZ7",
+      "tier": "pre",
+      "note": "",
+      "created_at": "2026-12-18",
+      "expires_at": "",
+      "max_devices": 200,
+      "devices": [],
+      "active": true
+    }
+  ]
 }
