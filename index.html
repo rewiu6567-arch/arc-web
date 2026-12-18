@@ -166,6 +166,79 @@
 
     <!-- Get Key Panel (Free & Pre) -->
     <section id="panelKeys" class="hidden space-y-4">
+      <!-- Key Generator Card -->
+      <div class="card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-base font-semibold text-white">Tạo mã Key trực tiếp (Free / Pre)</h2>
+            <p class="text-xs text-slate-400">Tạo mã ngẫu nhiên ngay trên web, kèm hạn dùng &amp; trạng thái. Chỉ quản lý trên web, ẩn khỏi <code class="mono">huynh.sh</code>.</p>
+          </div>
+          <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-300 text-[11px] font-medium w-fit">
+            Còn hạn: <strong id="genKeyActiveCount" class="ml-1">0</strong>
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+          <div>
+            <label for="genKeyTier" class="block text-[11px] text-slate-400 mb-1">Loại Key:</label>
+            <select id="genKeyTier" class="input-field w-full rounded-xl px-3 py-2 text-xs font-medium">
+              <option value="free">Free</option>
+              <option value="pre" selected>Pre (Premium)</option>
+            </select>
+          </div>
+          <div>
+            <label for="genKeyDuration" class="block text-[11px] text-slate-400 mb-1">Hạn sử dụng:</label>
+            <select id="genKeyDuration" class="input-field w-full rounded-xl px-3 py-2 text-xs font-medium">
+              <option value="1">24 giờ</option>
+              <option value="7">7 ngày</option>
+              <option value="30" selected>30 ngày</option>
+              <option value="0">Vĩnh viễn</option>
+            </select>
+          </div>
+          <div>
+            <label for="genKeyQty" class="block text-[11px] text-slate-400 mb-1">Số lượng:</label>
+            <input id="genKeyQty" type="number" min="1" max="50" value="1" class="input-field mono w-full rounded-xl px-3 py-2 text-xs" />
+          </div>
+          <div>
+            <label for="genKeyMaxDevices" class="block text-[11px] text-slate-400 mb-1">Giới hạn máy (0 = ∞):</label>
+            <input id="genKeyMaxDevices" type="number" min="0" max="999" value="1" class="input-field mono w-full rounded-xl px-3 py-2 text-xs" />
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <label for="genKeyPrefix" class="block text-[11px] text-slate-400 mb-1">Tiền tố (Prefix):</label>
+            <input id="genKeyPrefix" type="text" maxlength="10" value="HUYNH" placeholder="HUYNH" class="input-field mono uppercase w-full rounded-xl px-3 py-2 text-xs" />
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input id="genKeyNote" type="text" placeholder="Ghi chú (tên khách, gói, đơn hàng...)" class="input-field flex-1 rounded-xl px-3 py-2 text-xs" />
+          <button id="btnGenerateKeys" type="button" class="shrink-0 px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-xs sm:text-sm transition cursor-pointer">
+            + Tạo Key ngay
+          </button>
+        </div>
+      </div>
+
+      <!-- Generated Keys List Card -->
+      <div class="card rounded-2xl overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-slate-950 border border-slate-800 w-fit">
+            <button type="button" data-gk-filter="all" class="gk-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer">Tất cả</button>
+            <button type="button" data-gk-filter="free" class="gk-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer">Free</button>
+            <button type="button" data-gk-filter="pre" class="gk-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer">Pre</button>
+            <button type="button" data-gk-filter="active" class="gk-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer">Còn hạn</button>
+            <button type="button" data-gk-filter="expired" class="gk-filter-btn px-2.5 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer">Hết hạn</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btnCopyFilteredKeys" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] text-slate-200 font-medium cursor-pointer">
+              Copy danh sách
+            </button>
+            <button id="btnClearExpiredKeys" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-500/20 border border-slate-700 text-[11px] text-slate-300 hover:text-rose-200 font-medium cursor-pointer">
+              Xóa hết hạn
+            </button>
+          </div>
+        </div>
+        <div id="genKeysContainer" class="divide-y divide-slate-800/80 max-h-96 overflow-y-auto"></div>
+      </div>
+
       <div class="card rounded-2xl overflow-hidden">
         <div class="px-4 sm:px-5 py-3.5 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
@@ -400,7 +473,8 @@
         pre: [
           { name: 'Get Key Pre', url: '', note: 'Link mua / nhận key Premium', active: true }
         ]
-      }
+      },
+      generated_keys: []
     };
 
     const DEFAULT_GIT = {
@@ -420,6 +494,7 @@
       activeTab: 'VN',
       deltaTab: 'QT',
       keyTab: 'free',
+      gkFilter: 'all',
       hostedUrl: 'https://raw.githubusercontent.com/rewiu6567-arch/arc-web/main/links.json',
       git: cloneData(DEFAULT_GIT),
       data: cloneData(DEFAULT_DATA)
@@ -513,6 +588,22 @@
           out.keys[k] = cloneData(DEFAULT_DATA.keys[k]);
         }
       });
+      if (Array.isArray(input.generated_keys)) {
+        out.generated_keys = input.generated_keys
+          .filter((it) => it && typeof it.code === 'string' && it.code.trim())
+          .map((it) => ({
+            code: it.code.trim(),
+            tier: it.tier === 'pre' ? 'pre' : 'free',
+            note: typeof it.note === 'string' ? it.note : '',
+            created_at: typeof it.created_at === 'string' ? it.created_at : todayISO(),
+            expires_at: typeof it.expires_at === 'string' ? it.expires_at : '',
+            max_devices: Number.isFinite(Number(it.max_devices)) && Number(it.max_devices) >= 0 ? Math.floor(Number(it.max_devices)) : 1,
+            devices: Array.isArray(it.devices) ? it.devices.map((d) => String(d).trim()).filter(Boolean) : [],
+            active: it.active !== false
+          }));
+      } else {
+        out.generated_keys = [];
+      }
       return out;
     }
 
@@ -618,8 +709,9 @@ PY
       document.getElementById('statTEST').textContent = countFilled('TEST');
       const dQT = (state.data.delta?.QT || []).filter((x) => (x.url || '').trim()).length;
       const dVNG = (state.data.delta?.VNG || []).filter((x) => (x.url || '').trim()).length;
-      const kFree = (state.data.keys?.free || []).filter((x) => x.active && (x.url || '').trim()).length;
-      const kPre = (state.data.keys?.pre || []).filter((x) => x.active && (x.url || '').trim()).length;
+      const gk = state.data.generated_keys || [];
+      const kFree = (state.data.keys?.free || []).filter((x) => x.active && (x.url || '').trim()).length + gk.filter((x) => x.tier === 'free' && isGenKeyValid(x)).length;
+      const kPre = (state.data.keys?.pre || []).filter((x) => x.active && (x.url || '').trim()).length + gk.filter((x) => x.tier === 'pre' && isGenKeyValid(x)).length;
       document.getElementById('statDeltaQT').textContent = dQT;
       document.getElementById('statDeltaVNG').textContent = dVNG;
       document.getElementById('statKeyFree').textContent = kFree;
@@ -1049,6 +1141,154 @@ PY
       });
     }
 
+    function isGenKeyExpired(k) {
+      if (!k || !k.expires_at) return false;
+      const exp = new Date(k.expires_at + 'T23:59:59');
+      return !isNaN(exp.getTime()) && exp.getTime() < Date.now();
+    }
+
+    function isGenKeyValid(k) {
+      return !!(k && k.active !== false && !isGenKeyExpired(k));
+    }
+
+    function addDaysISO(days) {
+      if (!days || days <= 0) return '';
+      const d = new Date();
+      d.setDate(d.getDate() + Number(days));
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function randChunk(len) {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let out = '';
+      if (window.crypto && window.crypto.getRandomValues) {
+        const arr = new Uint32Array(len);
+        window.crypto.getRandomValues(arr);
+        for (let i = 0; i < len; i++) out += chars[arr[i] % chars.length];
+      } else {
+        for (let i = 0; i < len; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return out;
+    }
+
+    function getFilteredGenKeys() {
+      const list = state.data.generated_keys || [];
+      const f = state.gkFilter || 'all';
+      return list.filter((k) => {
+        if (f === 'free') return k.tier === 'free';
+        if (f === 'pre') return k.tier === 'pre';
+        if (f === 'active') return isGenKeyValid(k);
+        if (f === 'expired') return isGenKeyExpired(k);
+        return true;
+      });
+    }
+
+    function renderGeneratedKeys() {
+      const all = state.data.generated_keys || [];
+      const activeCnt = all.filter(isGenKeyValid).length;
+      const badge = document.getElementById('genKeyActiveCount');
+      if (badge) badge.textContent = activeCnt;
+
+      document.querySelectorAll('.gk-filter-btn').forEach((b) => {
+        const active = b.dataset.gkFilter === (state.gkFilter || 'all');
+        b.classList.toggle('bg-cyan-500', active);
+        b.classList.toggle('text-slate-950', active);
+        b.classList.toggle('text-slate-400', !active);
+      });
+
+      const container = document.getElementById('genKeysContainer');
+      if (!container) return;
+      const list = getFilteredGenKeys();
+      container.innerHTML = '';
+      if (!list.length) {
+        container.innerHTML = '<div class="p-6 text-center text-xs text-slate-500">Chưa có key nào trong mục này. Chọn loại &amp; hạn dùng ở trên rồi bấm <strong>+ Tạo Key ngay</strong>.</div>';
+        return;
+      }
+
+      list.forEach((item) => {
+        const realIdx = all.indexOf(item);
+        const expired = isGenKeyExpired(item);
+        const statusText = item.active === false ? 'Đã khóa' : expired ? 'Hết hạn' : 'Còn hạn';
+        const statusCls = item.active === false
+          ? 'bg-slate-700/40 text-slate-400 border-slate-700'
+          : expired
+            ? 'bg-rose-500/10 text-rose-300 border-rose-500/30'
+            : 'bg-emerald-500/10 text-emerald-300 border-emerald-500/30';
+        const tierCls = item.tier === 'pre'
+          ? 'bg-amber-400/15 text-amber-300 border-amber-400/30'
+          : 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30';
+        const expText = item.expires_at ? `HSD: ${item.expires_at}` : 'Vĩnh viễn';
+        const usedDev = Array.isArray(item.devices) ? item.devices.length : 0;
+        const maxDev = Number.isFinite(Number(item.max_devices)) ? Number(item.max_devices) : 1;
+        const devText = maxDev === 0 ? `Máy: ${usedDev}/∞` : `Máy: ${usedDev}/${maxDev}`;
+        const devFull = maxDev > 0 && usedDev >= maxDev;
+
+        const row = document.createElement('div');
+        row.className = 'px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 hover:bg-slate-800/30 transition';
+        row.innerHTML = `
+          <div class="min-w-0 space-y-1">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <code class="mono text-xs sm:text-sm font-bold text-white select-all">${escapeHtml(item.code)}</code>
+              <span class="px-1.5 py-0.5 rounded border text-[10px] font-semibold uppercase ${tierCls}">${item.tier}</span>
+              <span class="px-1.5 py-0.5 rounded border text-[10px] font-medium ${statusCls}">${statusText}</span>
+            </div>
+            <div class="text-[11px] text-slate-400 flex flex-wrap gap-x-3 gap-y-0.5">
+              <span class="mono">${expText}</span>
+              <span class="mono ${devFull ? 'text-rose-300 font-semibold' : 'text-cyan-300'}">${devText}</span>
+              ${item.note ? `<span class="text-slate-300 truncate">${escapeHtml(item.note)}</span>` : ''}
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" data-gk-copy="${realIdx}" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] text-slate-200 cursor-pointer">Copy</button>
+            <button type="button" data-gk-reset-dev="${realIdx}" title="Xóa thiết bị đã gắn" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-cyan-500/20 border border-slate-700 text-[11px] text-cyan-300 cursor-pointer">Reset máy</button>
+            <button type="button" data-gk-toggle="${realIdx}" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] text-slate-300 cursor-pointer">${item.active === false ? 'Mở' : 'Khóa'}</button>
+            <button type="button" data-gk-del="${realIdx}" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-500/20 border border-slate-700 text-[11px] text-slate-400 hover:text-rose-300 cursor-pointer">Xóa</button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+
+      container.querySelectorAll('[data-gk-copy]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const it = state.data.generated_keys[Number(btn.dataset.gkCopy)];
+          if (it) copyText(it.code, `Đã copy: ${it.code}`);
+        });
+      });
+      container.querySelectorAll('[data-gk-reset-dev]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const it = state.data.generated_keys[Number(btn.dataset.gkResetDev)];
+          if (!it) return;
+          it.devices = [];
+          state.data.updated_at = todayISO();
+          saveState();
+          renderAll();
+          showToast(`Đã reset thiết bị cho ${it.code}`);
+        });
+      });
+      container.querySelectorAll('[data-gk-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const it = state.data.generated_keys[Number(btn.dataset.gkToggle)];
+          if (!it) return;
+          it.active = it.active === false;
+          state.data.updated_at = todayISO();
+          saveState();
+          renderAll();
+        });
+      });
+      container.querySelectorAll('[data-gk-del]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.data.generated_keys.splice(Number(btn.dataset.gkDel), 1);
+          state.data.updated_at = todayISO();
+          saveState();
+          renderAll();
+          showToast('Đã xóa key');
+        });
+      });
+    }
+
     function renderKeysPanel() {
       const sub = state.keyTab === 'pre' ? 'pre' : 'free';
       document.querySelectorAll('.key-sub-btn').forEach((b) => {
@@ -1128,6 +1368,7 @@ PY
       renderTabs();
       renderSlots();
       renderDeltaPanel();
+      renderGeneratedKeys();
       renderKeysPanel();
       renderGitPanel();
       renderJsonPanel();
@@ -1377,6 +1618,66 @@ PY
       state.data.updated_at = todayISO();
       saveState();
       renderAll();
+    });
+
+    // Key Generator events
+    document.getElementById('btnGenerateKeys').addEventListener('click', () => {
+      const tier = document.getElementById('genKeyTier').value === 'pre' ? 'pre' : 'free';
+      const dur = Number(document.getElementById('genKeyDuration').value || 0);
+      const qtyRaw = Number(document.getElementById('genKeyQty').value || 1);
+      const qty = Math.min(50, Math.max(1, isNaN(qtyRaw) ? 1 : Math.floor(qtyRaw)));
+      const prefixRaw = (document.getElementById('genKeyPrefix').value || 'HUYNH').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+      const prefix = prefixRaw || 'HUYNH';
+      const maxDevRaw = Number(document.getElementById('genKeyMaxDevices').value);
+      const maxDevices = Number.isFinite(maxDevRaw) && maxDevRaw >= 0 ? Math.min(999, Math.floor(maxDevRaw)) : 1;
+      const note = (document.getElementById('genKeyNote').value || '').trim();
+      const exp = addDaysISO(dur);
+      const created = todayISO();
+
+      if (!Array.isArray(state.data.generated_keys)) state.data.generated_keys = [];
+      const newCodes = [];
+      for (let i = 0; i < qty; i++) {
+        const code = `${prefix}-${tier.toUpperCase()}-${randChunk(4)}-${randChunk(4)}`;
+        state.data.generated_keys.unshift({
+          code,
+          tier,
+          note,
+          created_at: created,
+          expires_at: exp,
+          max_devices: maxDevices,
+          devices: [],
+          active: true
+        });
+        newCodes.push(code);
+      }
+      state.data.updated_at = created;
+      saveState();
+      renderAll();
+      showToast(qty === 1 ? `Đã tạo: ${newCodes[0]}` : `Đã tạo ${qty} key ${tier.toUpperCase()}!`);
+    });
+
+    document.querySelectorAll('.gk-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.gkFilter = btn.dataset.gkFilter;
+        renderGeneratedKeys();
+      });
+    });
+
+    document.getElementById('btnCopyFilteredKeys').addEventListener('click', () => {
+      const list = getFilteredGenKeys();
+      if (!list.length) return showToast('Không có key nào để copy');
+      copyText(list.map((k) => k.code).join('\n'), `Đã copy ${list.length} mã key!`);
+    });
+
+    document.getElementById('btnClearExpiredKeys').addEventListener('click', () => {
+      const before = (state.data.generated_keys || []).length;
+      state.data.generated_keys = (state.data.generated_keys || []).filter((k) => !isGenKeyExpired(k));
+      const removed = before - state.data.generated_keys.length;
+      if (!removed) return showToast('Không có key hết hạn nào');
+      state.data.updated_at = todayISO();
+      saveState();
+      renderAll();
+      showToast(`Đã xóa ${removed} key hết hạn`);
     });
 
     // Init
