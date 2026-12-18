@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arc Clone Link Manager — Quản lý links.json</title>
+  <title>Roblox Clone Manager — Quản lý links.json</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
@@ -57,7 +57,7 @@
           <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
           huynh.sh · Tách cấu hình ngoài
         </div>
-        <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Arc Clone Link Manager</h1>
+        <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Roblox Clone Manager</h1>
         <p class="text-sm text-slate-400 mt-1">Chỉnh link 10 slot VN / QT / TEST trên web, xuất <code class="mono text-cyan-300">links.json</code> up host — khỏi động vào mã nguồn.</p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
@@ -1034,23 +1034,34 @@ PY
           }
           setGitStatus('Đang kiểm tra sha và đẩy lên GitHub Repo...', 'busy');
           const apiBase = `https://api.github.com/repos/${repo}/contents/${p}`;
-          let sha = undefined;
-          const getRes = await fetch(`${apiBase}?ref=${encodeURIComponent(br)}`, { headers: githubHeaders(true) });
-          if (getRes.ok) {
-            const existing = await getRes.json();
-            sha = existing.sha;
-          }
-          const payload = {
-            message: msg,
-            content: utf8ToBase64(bodyJson),
-            branch: br
+          const pushOnce = async () => {
+            let sha = undefined;
+            const getRes = await fetch(`${apiBase}?ref=${encodeURIComponent(br)}&t=${Date.now()}`, {
+              headers: githubHeaders(true),
+              cache: 'no-store'
+            });
+            if (getRes.ok) {
+              const existing = await getRes.json();
+              sha = existing.sha;
+            }
+            const payload = {
+              message: msg,
+              content: utf8ToBase64(bodyJson),
+              branch: br
+            };
+            if (sha) payload.sha = sha;
+            return fetch(apiBase, {
+              method: 'PUT',
+              headers: Object.assign({ 'Content-Type': 'application/json' }, githubHeaders(true)),
+              body: JSON.stringify(payload),
+              cache: 'no-store'
+            });
           };
-          if (sha) payload.sha = sha;
-          const putRes = await fetch(apiBase, {
-            method: 'PUT',
-            headers: Object.assign({ 'Content-Type': 'application/json' }, githubHeaders(true)),
-            body: JSON.stringify(payload)
-          });
+          let putRes = await pushOnce();
+          if (putRes.status === 409) {
+            await new Promise((r) => setTimeout(r, 800));
+            putRes = await pushOnce();
+          }
           if (!putRes.ok) throw new Error(`HTTP ${putRes.status}: ${putRes.status === 401 || putRes.status === 403 ? 'Token thiếu quyền repo/contents: write' : putRes.status === 404 ? 'Không tìm thấy repo hoặc branch' : 'Commit thất bại'}`);
           const json = await putRes.json();
           const dlUrl = (json.content && json.content.download_url) || `https://raw.githubusercontent.com/${repo}/${br}/${p}`;
