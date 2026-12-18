@@ -54,17 +54,40 @@
     ]
   },
   "keys": {
-    "free": [],
+    "free": [
+      {
+        "name": "Get Key Free 1",
+        "url": "",
+        "note": "",
+        "active": true
+      }
+    ],
     "pre": [
       {
         "name": "Get Key Pre 2",
         "url": "",
         "note": "",
-        "active": true
+        "active": false
+      },
+      {
+        "name": "Get Key Pre 2",
+        "url": "",
+        "note": "",
+        "active": false
       }
     ]
   },
   "generated_keys": [
+    {
+      "code": "HUYNH-FREE-T9R3-RRA4",
+      "tier": "free",
+      "note": "",
+      "created_at": "2026-12-18",
+      "expires_at": "2026-12-19",
+      "max_devices": 1,
+      "devices": [],
+      "active": true
+    },
     {
       "code": "BAO-PRE-ZFNP-GFZ7",
       "tier": "pre",
