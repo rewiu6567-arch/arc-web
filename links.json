@@ -1,0 +1,112 @@
+{
+  "updated_at": "2026-12-18",
+  "version": "1.0",
+  "VN": {
+    "1": "",
+    "2": "",
+    "3": "",
+    "4": "",
+    "5": "",
+    "6": "",
+    "7": "",
+    "8": "",
+    "9": "",
+    "10": ""
+  },
+  "QT": {
+    "1": "https://github.com/rewiu6567-arch/arc-web/releases/download/V1/Arc.01-2.749.1427.apk",
+    "2": "https://github.com/rewiu6567-arch/arc-web/releases/download/V1/Arc.02-2.749.1427.apk",
+    "3": "https://github.com/rewiu6567-arch/arc-web/releases/download/V1/Arc.03-2.749.1427.apk",
+    "4": "https://github.com/rewiu6567-arch/arc-web/releases/download/V1/Arc.04-2.749.1427.apk",
+    "5": "https://github.com/rewiu6567-arch/arc-web/releases/download/V1/Arc.05-2.749.1427.apk",
+    "6": "https://github.com/rewiu6567-arch/arc-web/releases/download/V1/Arc.06-2.749.1427.apk",
+    "7": "https://github.com/rewiu6567-arch/arc-web/releases/download/V1/Arc.07-2.749.1427.apk",
+    "8": "https://github.com/rewiu6567-arch/arc-web/releases/download/V1/Arc.08-2.749.1427.apk",
+    "9": "https://github.com/rewiu6567-arch/arc-web/releases/download/V1/Arc.09-2.749.1427.apk",
+    "10": "https://github.com/rewiu6567-arch/arc-web/releases/download/V1/Arc.10-2.749.1427.apk"
+  },
+  "TEST": {
+    "1": "",
+    "2": "",
+    "3": "",
+    "4": "",
+    "5": "",
+    "6": "",
+    "7": "",
+    "8": "",
+    "9": "",
+    "10": ""
+  },
+  "delta": {
+    "QT": [
+      {
+        "name": "Delta QT 01",
+        "url": "",
+        "note": ""
+      }
+    ],
+    "VNG": [
+      {
+        "name": "Delta VNG 01",
+        "url": "",
+        "note": ""
+      }
+    ]
+  },
+  "keys": {
+    "free": [
+      {
+        "name": "Get Key Free 1",
+        "url": "",
+        "note": "",
+        "active": true
+      }
+    ],
+    "pre": [
+      {
+        "name": "Get Key Pre 2",
+        "url": "",
+        "note": "",
+        "active": false
+      },
+      {
+        "name": "Get Key Pre 2",
+        "url": "",
+        "note": "",
+        "active": false
+      }
+    ]
+  },
+  "generated_keys": [
+    {
+      "code": "HOANG-PRE-VYP7-NPJ9",
+      "tier": "pre",
+      "note": "",
+      "created_at": "2026-12-18",
+      "expires_at": "",
+      "max_devices": 10,
+      "devices": [],
+      "active": true
+    },
+    {
+      "code": "HUYNH-FREE-T9R3-RRA4",
+      "tier": "free",
+      "note": "",
+      "created_at": "2026-12-18",
+      "expires_at": "2026-12-19",
+      "max_devices": 1,
+      "devices": [],
+      "active": true
+    },
+    {
+      "code": "BAO-PRE-ZFNP-GFZ7",
+      "tier": "pre",
+      "note": "",
+      "created_at": "2026-12-18",
+      "expires_at": "",
+      "max_devices": 200,
+      "devices": [],
+      "active": true
+    }
+  ]
+}
