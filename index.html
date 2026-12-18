@@ -74,20 +74,24 @@
     </header>
 
     <!-- Stats Row -->
-    <section class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
-      <div class="card rounded-2xl p-4">
-        <div class="text-xs text-slate-400 font-medium">Arc VN</div>
-        <div class="text-xl font-bold text-white mt-1"><span id="statVN">0</span><span class="text-slate-500 text-sm font-normal">/10</span></div>
+    <section class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-6">
+      <div class="card rounded-2xl p-3.5">
+        <div class="text-xs text-slate-400 font-medium">Arc VN / QT</div>
+        <div class="text-lg font-bold text-white mt-1"><span id="statVN">0</span><span class="text-slate-500 text-xs font-normal">/10</span> <span class="text-slate-600 text-xs">·</span> <span id="statQT">0</span><span class="text-slate-500 text-xs font-normal">/10</span></div>
       </div>
-      <div class="card rounded-2xl p-4">
-        <div class="text-xs text-slate-400 font-medium">Arc QT</div>
-        <div class="text-xl font-bold text-white mt-1"><span id="statQT">0</span><span class="text-slate-500 text-sm font-normal">/10</span></div>
-      </div>
-      <div class="card rounded-2xl p-4">
+      <div class="card rounded-2xl p-3.5">
         <div class="text-xs text-slate-400 font-medium">Arc TEST</div>
-        <div class="text-xl font-bold text-white mt-1"><span id="statTEST">0</span><span class="text-slate-500 text-sm font-normal">/10</span></div>
+        <div class="text-lg font-bold text-white mt-1"><span id="statTEST">0</span><span class="text-slate-500 text-xs font-normal">/10</span></div>
       </div>
-      <div class="card rounded-2xl p-4">
+      <div class="card rounded-2xl p-3.5">
+        <div class="text-xs text-slate-400 font-medium">Delta (QT/VNG)</div>
+        <div class="text-lg font-bold text-violet-300 mt-1"><span id="statDeltaQT">0</span> <span class="text-slate-600 text-xs">·</span> <span id="statDeltaVNG">0</span></div>
+      </div>
+      <div class="card rounded-2xl p-3.5">
+        <div class="text-xs text-slate-400 font-medium">Get Key (Free/Pre)</div>
+        <div class="text-lg font-bold text-amber-300 mt-1"><span id="statKeyFree">0</span> <span class="text-slate-600 text-xs">·</span> <span id="statKeyPre">0</span></div>
+      </div>
+      <div class="card rounded-2xl p-3.5 col-span-2 sm:col-span-1">
         <div class="text-xs text-slate-400 font-medium">Cập nhật</div>
         <div id="statDate" class="text-sm font-semibold text-cyan-300 mt-1.5 mono">—</div>
       </div>
@@ -95,12 +99,14 @@
 
     <!-- Tabs & Quick Actions -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
-      <nav class="flex items-center gap-1.5 p-1 rounded-2xl bg-slate-900/90 border border-slate-800 w-fit" aria-label="Chế độ">
-        <button type="button" data-tab="VN" class="tab-btn px-4 py-1.5 rounded-xl text-sm font-medium transition cursor-pointer">VN</button>
-        <button type="button" data-tab="QT" class="tab-btn px-4 py-1.5 rounded-xl text-sm font-medium transition cursor-pointer">QT</button>
-        <button type="button" data-tab="TEST" class="tab-btn px-4 py-1.5 rounded-xl text-sm font-medium transition cursor-pointer">TEST</button>
-        <button type="button" data-tab="GIT" class="tab-btn px-4 py-1.5 rounded-xl text-sm font-medium transition cursor-pointer">GitHub Sync</button>
-        <button type="button" data-tab="JSON" class="tab-btn px-4 py-1.5 rounded-xl text-sm font-medium transition cursor-pointer">JSON &amp; Code</button>
+      <nav class="flex flex-wrap items-center gap-1 p-1 rounded-2xl bg-slate-900/90 border border-slate-800 w-full sm:w-fit" aria-label="Chế độ">
+        <button type="button" data-tab="VN" class="tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer">VN</button>
+        <button type="button" data-tab="QT" class="tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer">QT</button>
+        <button type="button" data-tab="TEST" class="tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer">TEST</button>
+        <button type="button" data-tab="DELTA" class="tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer">Delta</button>
+        <button type="button" data-tab="KEYS" class="tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer">Get Key</button>
+        <button type="button" data-tab="GIT" class="tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer">GitHub</button>
+        <button type="button" data-tab="JSON" class="tab-btn px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition cursor-pointer">JSON</button>
       </nav>
       <div class="flex flex-wrap items-center gap-2">
         <label class="px-3 py-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-medium cursor-pointer transition">
@@ -135,6 +141,50 @@
 
       <div id="slotsContainer" class="divide-y divide-slate-800/80"></div>
     </main>
+
+    <!-- Delta Panel (QT & VNG) -->
+    <section id="panelDelta" class="hidden space-y-4">
+      <div class="card rounded-2xl overflow-hidden">
+        <div class="px-4 sm:px-5 py-3.5 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-base font-semibold text-white">Delta — Bản Quốc tế (QT) &amp; VNG</h2>
+            <p class="text-xs text-slate-400">Lưu link APK/tải bản mới (hỗ trợ cả full URL lẫn mã ngắn base64 catbox) và ghi chú phiên bản.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="inline-flex p-1 rounded-xl bg-slate-950 border border-slate-800">
+              <button type="button" data-delta-tab="QT" class="delta-sub-btn px-3 py-1 rounded-lg text-xs font-medium transition cursor-pointer">Delta QT</button>
+              <button type="button" data-delta-tab="VNG" class="delta-sub-btn px-3 py-1 rounded-lg text-xs font-medium transition cursor-pointer">Delta VNG</button>
+            </div>
+            <button id="btnAddDelta" type="button" class="px-3 py-1.5 rounded-xl bg-violet-500 hover:bg-violet-400 text-slate-950 text-xs font-semibold transition cursor-pointer shrink-0">
+              + Thêm link
+            </button>
+          </div>
+        </div>
+        <div id="deltaListContainer" class="divide-y divide-slate-800/80"></div>
+      </div>
+    </section>
+
+    <!-- Get Key Panel (Free & Pre) -->
+    <section id="panelKeys" class="hidden space-y-4">
+      <div class="card rounded-2xl overflow-hidden">
+        <div class="px-4 sm:px-5 py-3.5 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-base font-semibold text-white">Get Key — Free &amp; Pre (Premium)</h2>
+            <p class="text-xs text-slate-400">Quản lý link get key miễn phí và bản trả phí/Pre, kèm trạng thái bật/tắt &amp; ghi chú.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="inline-flex p-1 rounded-xl bg-slate-950 border border-slate-800">
+              <button type="button" data-key-tab="free" class="key-sub-btn px-3 py-1 rounded-lg text-xs font-medium transition cursor-pointer">Free</button>
+              <button type="button" data-key-tab="pre" class="key-sub-btn px-3 py-1 rounded-lg text-xs font-medium transition cursor-pointer">Pre</button>
+            </div>
+            <button id="btnAddKey" type="button" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-semibold transition cursor-pointer shrink-0">
+              + Thêm key
+            </button>
+          </div>
+        </div>
+        <div id="keysListContainer" class="divide-y divide-slate-800/80"></div>
+      </div>
+    </section>
 
     <!-- GitHub Sync Panel -->
     <section id="panelGit" class="hidden space-y-4">
@@ -334,6 +384,22 @@
       TEST: {
         '1': '', '2': '', '3': '', '4': '', '5': '',
         '6': '', '7': '', '8': '', '9': '', '10': ''
+      },
+      delta: {
+        QT: [
+          { name: 'Delta QT 01', url: '', note: '' }
+        ],
+        VNG: [
+          { name: 'Delta VNG 01', url: '', note: '' }
+        ]
+      },
+      keys: {
+        free: [
+          { name: 'Get Key Free', url: '', note: 'Link vượt link lấy key miễn phí', active: true }
+        ],
+        pre: [
+          { name: 'Get Key Pre', url: '', note: 'Link mua / nhận key Premium', active: true }
+        ]
       }
     };
 
@@ -352,7 +418,9 @@
 
     let state = {
       activeTab: 'VN',
-      hostedUrl: 'https://gist.githubusercontent.com/rewiu6567-arch/200d092c0cc3a84ebb482edead328c9e/raw/links.json',
+      deltaTab: 'QT',
+      keyTab: 'free',
+      hostedUrl: 'https://raw.githubusercontent.com/rewiu6567-arch/arc-web/main/links.json',
       git: cloneData(DEFAULT_GIT),
       data: cloneData(DEFAULT_DATA)
     };
@@ -416,6 +484,33 @@
         for (let i = 1; i <= 10; i++) {
           const k = String(i);
           out[ed][k] = typeof src[k] === 'string' ? src[k].trim() : '';
+        }
+      });
+      const inDelta = input.delta && typeof input.delta === 'object' ? input.delta : {};
+      out.delta = { QT: [], VNG: [] };
+      ['QT', 'VNG'].forEach((k) => {
+        if (Array.isArray(inDelta[k])) {
+          out.delta[k] = inDelta[k].map((it, idx) => ({
+            name: typeof it.name === 'string' ? it.name : `Delta ${k} ${String(idx + 1).padStart(2, '0')}`,
+            url: typeof it.url === 'string' ? it.url.trim() : '',
+            note: typeof it.note === 'string' ? it.note : ''
+          }));
+        } else {
+          out.delta[k] = cloneData(DEFAULT_DATA.delta[k]);
+        }
+      });
+      const inKeys = input.keys && typeof input.keys === 'object' ? input.keys : {};
+      out.keys = { free: [], pre: [] };
+      ['free', 'pre'].forEach((k) => {
+        if (Array.isArray(inKeys[k])) {
+          out.keys[k] = inKeys[k].map((it, idx) => ({
+            name: typeof it.name === 'string' ? it.name : `Get Key ${k === 'pre' ? 'Pre' : 'Free'} ${idx + 1}`,
+            url: typeof it.url === 'string' ? it.url.trim() : '',
+            note: typeof it.note === 'string' ? it.note : '',
+            active: it.active !== false
+          }));
+        } else {
+          out.keys[k] = cloneData(DEFAULT_DATA.keys[k]);
         }
       });
       return out;
@@ -521,6 +616,14 @@ PY
       document.getElementById('statVN').textContent = countFilled('VN');
       document.getElementById('statQT').textContent = countFilled('QT');
       document.getElementById('statTEST').textContent = countFilled('TEST');
+      const dQT = (state.data.delta?.QT || []).filter((x) => (x.url || '').trim()).length;
+      const dVNG = (state.data.delta?.VNG || []).filter((x) => (x.url || '').trim()).length;
+      const kFree = (state.data.keys?.free || []).filter((x) => x.active && (x.url || '').trim()).length;
+      const kPre = (state.data.keys?.pre || []).filter((x) => x.active && (x.url || '').trim()).length;
+      document.getElementById('statDeltaQT').textContent = dQT;
+      document.getElementById('statDeltaVNG').textContent = dVNG;
+      document.getElementById('statKeyFree').textContent = kFree;
+      document.getElementById('statKeyPre').textContent = kPre;
       document.getElementById('statDate').textContent = state.data.updated_at || '—';
     }
 
@@ -533,13 +636,17 @@ PY
       });
       const isJson = state.activeTab === 'JSON';
       const isGit = state.activeTab === 'GIT';
-      document.getElementById('panelSlots').classList.toggle('hidden', isJson || isGit);
+      const isDelta = state.activeTab === 'DELTA';
+      const isKeys = state.activeTab === 'KEYS';
+      document.getElementById('panelSlots').classList.toggle('hidden', isJson || isGit || isDelta || isKeys);
+      document.getElementById('panelDelta').classList.toggle('hidden', !isDelta);
+      document.getElementById('panelKeys').classList.toggle('hidden', !isKeys);
       document.getElementById('panelGit').classList.toggle('hidden', !isGit);
       document.getElementById('panelJson').classList.toggle('hidden', !isJson);
     }
 
     function renderSlots() {
-      if (state.activeTab === 'JSON' || state.activeTab === 'GIT') return;
+      if (['JSON', 'GIT', 'DELTA', 'KEYS'].includes(state.activeTab)) return;
       const ed = state.activeTab;
       document.getElementById('panelTitle').textContent = `Danh sách link Arc ${ed} (1–10)`;
       const container = document.getElementById('slotsContainer');
@@ -869,10 +976,159 @@ PY
       }
     }
 
+    function renderDeltaPanel() {
+      const sub = state.deltaTab === 'VNG' ? 'VNG' : 'QT';
+      document.querySelectorAll('.delta-sub-btn').forEach((b) => {
+        const active = b.dataset.deltaTab === sub;
+        b.classList.toggle('bg-violet-500', active);
+        b.classList.toggle('text-slate-950', active);
+        b.classList.toggle('text-slate-400', !active);
+      });
+      const container = document.getElementById('deltaListContainer');
+      const list = state.data.delta[sub] || [];
+      container.innerHTML = '';
+      if (!list.length) {
+        container.innerHTML = '<div class="p-6 text-center text-xs text-slate-500">Chưa có link nào. Bấm <strong>+ Thêm link</strong> để tạo mới.</div>';
+        return;
+      }
+      list.forEach((item, idx) => {
+        const res = resolveUrl(item.url);
+        const pvColor = res.type === 'url' ? 'text-emerald-300' : res.type === 'b64' ? 'text-cyan-300' : res.type === 'empty' ? 'text-slate-500' : 'text-amber-300';
+        const row = document.createElement('div');
+        row.className = 'p-4 space-y-2 hover:bg-slate-800/30 transition';
+        row.innerHTML = `
+          <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+            <input type="text" data-d-field="name" data-d-idx="${idx}" value="${escapeAttr(item.name)}" placeholder="Tên bản (vd: Delta ${sub} v2.x)" class="input-field w-full sm:w-44 rounded-xl px-3 py-2 text-xs font-semibold" />
+            <input type="text" data-d-field="url" data-d-idx="${idx}" value="${escapeAttr(item.url)}" placeholder="Link https://...apk hoặc mã ngắn base64..." class="input-field mono flex-1 min-w-0 rounded-xl px-3 py-2 text-xs" />
+            <button type="button" data-d-copy="${idx}" class="shrink-0 px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200 cursor-pointer">Copy</button>
+            <button type="button" data-d-del="${idx}" class="shrink-0 px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-rose-500/20 border border-slate-700 text-xs text-slate-400 hover:text-rose-300 cursor-pointer">Xóa</button>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+            <input type="text" data-d-field="note" data-d-idx="${idx}" value="${escapeAttr(item.note)}" placeholder="Ghi chú phiên bản / ngày update..." class="input-field sm:w-64 rounded-lg px-2.5 py-1.5 text-[11px] text-slate-300" />
+            <span class="text-[11px] mono truncate ${pvColor}" data-d-pv="${idx}">${escapeHtml(res.text)}</span>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+
+      container.querySelectorAll('[data-d-field]').forEach((inp) => {
+        inp.addEventListener('input', (e) => {
+          const i = Number(e.target.dataset.dIdx);
+          const f = e.target.dataset.dField;
+          state.data.delta[sub][i][f] = f === 'url' ? e.target.value.trim() : e.target.value;
+          state.data.updated_at = todayISO();
+          saveState();
+          renderStats();
+          if (f === 'url') {
+            const res = resolveUrl(e.target.value);
+            const pv = container.querySelector(`[data-d-pv="${i}"]`);
+            if (pv) {
+              pv.textContent = res.text;
+              pv.className = 'text-[11px] mono truncate ' + (res.type === 'url' ? 'text-emerald-300' : res.type === 'b64' ? 'text-cyan-300' : res.type === 'empty' ? 'text-slate-500' : 'text-amber-300');
+            }
+          }
+          document.getElementById('jsonPreview').value = getExportJsonString();
+        });
+      });
+      container.querySelectorAll('[data-d-copy]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const it = state.data.delta[sub][Number(btn.dataset.dCopy)];
+          const res = resolveUrl(it.url);
+          if (res.type === 'url' || res.type === 'b64') copyText(res.text, `Đã copy link ${it.name}`);
+          else showToast('Chưa có link hợp lệ');
+        });
+      });
+      container.querySelectorAll('[data-d-del]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.data.delta[sub].splice(Number(btn.dataset.dDel), 1);
+          state.data.updated_at = todayISO();
+          saveState();
+          renderAll();
+          showToast('Đã xóa mục Delta');
+        });
+      });
+    }
+
+    function renderKeysPanel() {
+      const sub = state.keyTab === 'pre' ? 'pre' : 'free';
+      document.querySelectorAll('.key-sub-btn').forEach((b) => {
+        const active = b.dataset.keyTab === sub;
+        b.classList.toggle('bg-amber-400', active);
+        b.classList.toggle('text-slate-950', active);
+        b.classList.toggle('text-slate-400', !active);
+      });
+      const container = document.getElementById('keysListContainer');
+      const list = state.data.keys[sub] || [];
+      container.innerHTML = '';
+      if (!list.length) {
+        container.innerHTML = '<div class="p-6 text-center text-xs text-slate-500">Chưa có link key nào. Bấm <strong>+ Thêm key</strong> để tạo mới.</div>';
+        return;
+      }
+      list.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'p-4 space-y-2 hover:bg-slate-800/30 transition';
+        row.innerHTML = `
+          <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+            <label class="shrink-0 inline-flex items-center gap-1.5 text-[11px] font-medium ${item.active ? 'text-emerald-300' : 'text-slate-500'} cursor-pointer">
+              <input type="checkbox" data-k-active="${idx}" ${item.active ? 'checked' : ''} class="rounded border-slate-600 bg-slate-800 text-amber-400" />
+              ${item.active ? 'Bật' : 'Tắt'}
+            </label>
+            <input type="text" data-k-field="name" data-k-idx="${idx}" value="${escapeAttr(item.name)}" placeholder="Tên (vd: Link Key ${sub === 'pre' ? 'Pre' : 'Free'})" class="input-field w-full sm:w-44 rounded-xl px-3 py-2 text-xs font-semibold" />
+            <input type="url" data-k-field="url" data-k-idx="${idx}" value="${escapeAttr(item.url)}" placeholder="https://link-get-key..." class="input-field mono flex-1 min-w-0 rounded-xl px-3 py-2 text-xs" />
+            <button type="button" data-k-copy="${idx}" class="shrink-0 px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200 cursor-pointer">Copy</button>
+            <button type="button" data-k-del="${idx}" class="shrink-0 px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-rose-500/20 border border-slate-700 text-xs text-slate-400 hover:text-rose-300 cursor-pointer">Xóa</button>
+          </div>
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+            <input type="text" data-k-field="note" data-k-idx="${idx}" value="${escapeAttr(item.note)}" placeholder="Ghi chú (giá tiền, hướng dẫn vượt link, hạn key...)" class="input-field flex-1 rounded-lg px-2.5 py-1.5 text-[11px] text-slate-300" />
+          </div>
+        `;
+        container.appendChild(row);
+      });
+
+      container.querySelectorAll('[data-k-active]').forEach((chk) => {
+        chk.addEventListener('change', (e) => {
+          const i = Number(e.target.dataset.kActive);
+          state.data.keys[sub][i].active = e.target.checked;
+          state.data.updated_at = todayISO();
+          saveState();
+          renderAll();
+        });
+      });
+      container.querySelectorAll('[data-k-field]').forEach((inp) => {
+        inp.addEventListener('input', (e) => {
+          const i = Number(e.target.dataset.kIdx);
+          const f = e.target.dataset.kField;
+          state.data.keys[sub][i][f] = f === 'url' ? e.target.value.trim() : e.target.value;
+          state.data.updated_at = todayISO();
+          saveState();
+          renderStats();
+          document.getElementById('jsonPreview').value = getExportJsonString();
+        });
+      });
+      container.querySelectorAll('[data-k-copy]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const it = state.data.keys[sub][Number(btn.dataset.kCopy)];
+          if ((it.url || '').trim()) copyText(it.url.trim(), `Đã copy ${it.name}`);
+          else showToast('Chưa nhập link get key');
+        });
+      });
+      container.querySelectorAll('[data-k-del]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.data.keys[sub].splice(Number(btn.dataset.kDel), 1);
+          state.data.updated_at = todayISO();
+          saveState();
+          renderAll();
+          showToast('Đã xóa mục Get Key');
+        });
+      });
+    }
+
     function renderAll() {
       renderStats();
       renderTabs();
       renderSlots();
+      renderDeltaPanel();
+      renderKeysPanel();
       renderGitPanel();
       renderJsonPanel();
     }
@@ -1089,6 +1345,38 @@ PY
       const raw = document.getElementById('gitRawPreview').value.trim();
       if (!raw) return showToast('Chưa có URL Raw');
       copyText(raw, 'Đã copy URL Raw!');
+    });
+
+    // Delta & Get Key events
+    document.querySelectorAll('.delta-sub-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.deltaTab = btn.dataset.deltaTab;
+        renderDeltaPanel();
+      });
+    });
+    document.getElementById('btnAddDelta').addEventListener('click', () => {
+      const sub = state.deltaTab === 'VNG' ? 'VNG' : 'QT';
+      const num = (state.data.delta[sub].length + 1).toString().padStart(2, '0');
+      state.data.delta[sub].push({ name: `Delta ${sub} ${num}`, url: '', note: '' });
+      state.data.updated_at = todayISO();
+      saveState();
+      renderAll();
+    });
+
+    document.querySelectorAll('.key-sub-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.keyTab = btn.dataset.keyTab;
+        renderKeysPanel();
+      });
+    });
+    document.getElementById('btnAddKey').addEventListener('click', () => {
+      const sub = state.keyTab === 'pre' ? 'pre' : 'free';
+      const label = sub === 'pre' ? 'Pre' : 'Free';
+      const num = state.data.keys[sub].length + 1;
+      state.data.keys[sub].push({ name: `Get Key ${label} ${num}`, url: '', note: '', active: true });
+      state.data.updated_at = todayISO();
+      saveState();
+      renderAll();
     });
 
     // Init
